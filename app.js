@@ -19,12 +19,26 @@ class Component extends DCLogic {
     const btn = (label, isOn, fn) => Object.assign({ label: label, pick: fn }, chip(isOn));
 
     // ---- overall weekly volume
-    const W = [['31 Aug', 14525, 7], ['7 Sep', 14366, 7], ['14 Sep', 22850, 7], ['21 Sep', 21043, 7], ['28 Sep', 25062, 7], ['5 Oct', 31309, 7], ['12 Oct', 33245, 7], ['19 Oct', 41249, 7], ['26 Oct', 68644, 7], ['2 Nov', 179043, 7], ['9 Nov', 266774, 7], ['16 Nov', 404885, 7], ['23 Nov', 649648, 7], ['30 Nov*', 243807, 4]];
+    // Stories per day, UTC, 31 Aug to 3 Dec 2026 (Black Friday OR Cyber Monday OR holiday shopping OR holiday season OR Cyber Week). Weeks are summed from this series.
+    const DAILY = [2026,2896,2817,2414,2170,1262,1325,2187,2567,2648,2729,2272,1230,1272,2809,2933,3755,7042,3228,1794,1823,3436,3519,4022,3830,2798,1726,1704,3614,4185,3749,4574,4097,2749,2412,4820,5775,5404,5541,4999,2695,2428,4966,5217,5433,6168,5751,3023,3007,5327,6635,7170,6892,6967,4062,3823,7939,9372,9974,11495,11752,7618,11361,21587,24687,26487,31571,31778,23527,21700,34162,38635,40042,44888,45378,32117,31042,50849,54983,63609,68308,71209,50080,49723,84440,92902,104480,97752,137551,76362,62214,93279,67728,54590,47778];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dlabel = (i) => { const dt = new Date(Date.UTC(2026, 7, 31 + i)); return dt.getUTCDate() + ' ' + MON[dt.getUTCMonth()]; };
+    const W = [];
+    for (let i = 0; i < 14; i++) { const part = DAILY.slice(i * 7, i * 7 + 7); W.push([dlabel(i * 7) + (part.length < 7 ? '*' : ''), part.reduce((a, b) => a + b, 0), part.length]); }
     const daily = s.metric === 'daily';
-    const wv = W.map((w) => (daily ? Math.round(w[1] / w[2]) : w[1]));
-    const wmax = Math.max.apply(null, wv);
-    const weeks = W.map((w, i) => ({ week: w[0], label: fmt(wv[i]), h: Math.max(4, Math.round(wv[i] / wmax * 200)), c: i >= 9 ? RED : NEP }));
-    const metricBtns = [['total', 'Weekly total'], ['daily', 'Daily average']].map((m) => btn(m[1], s.metric === m[0], () => this.setState({ metric: m[0] })));
+    let weeks, chartGap, chartMin, chartNote;
+    if (daily) {
+      const dmax = Math.max.apply(null, DAILY);
+      weeks = DAILY.map((v, i) => ({ week: i % 7 === 0 ? dlabel(i) : '', label: v === dmax ? fmt(v) : '', h: Math.max(2, Math.round(v / dmax * 200)), c: i >= 62 ? RED : NEP }));
+      chartGap = 2; chartMin = 980;
+      chartNote = 'Stories per day (UTC) matching Black Friday, Cyber Monday, holiday shopping, holiday season or Cyber Week, 31 Aug to 3 Dec. Date labels mark each Monday; the labelled bar is the peak day, Black Friday (27 Nov). Weekends dip every week. Red bars are 1 Nov onwards.';
+    } else {
+      const wmax = Math.max.apply(null, W.map((w) => w[1]));
+      weeks = W.map((w, i) => ({ week: w[0], label: fmt(w[1]), h: Math.max(4, Math.round(w[1] / wmax * 200)), c: i >= 9 ? RED : NEP }));
+      chartGap = 10; chartMin = 620;
+      chartNote = 'Weekly stories (week commencing, UTC) matching Black Friday, Cyber Monday, holiday shopping, holiday season or Cyber Week, all media types. *w/c 30 Nov covers 30 Nov to 3 Dec only (4 days); switch to By day for the daily picture. Red bars are November onwards.';
+    }
+    const metricBtns = [['total', 'Weekly total'], ['daily', 'By day']].map((m) => btn(m[1], s.metric === m[0], () => this.setState({ metric: m[0] })));
 
     // ---- brand leaderboard
     const L = [['Amazon', 158398], ['Samsung', 74776], ['Apple', 56979], ['Walmart', 44962], ['The Home Depot', 29646], ["Macy's", 24267], ['Sony', 17018], ['Best Buy', 13375], ['Nike', 11855], ['Costco', 9194], ['Kmart Australia', 5047], ["Lowe's", 4292], ['eBay', 4211], ['Target', 3221], ['Currys', 2125], ["Kohl's", 1929], ['Argos', 1926], ['Temu', 1485], ['Etsy', 1434], ['Shein', 1381], ['Myer', 696]];
@@ -153,24 +167,6 @@ class Component extends DCLogic {
         ],
         total: 2966525, sent: [2725018, 224513, 6229],
         types: [['Lifestyle', 2142639], ['News', 455136], ['Tech & Science', 272324], ['Entertainment', 44609], ['Travel & Tourism', 31131], ['Business & Financial', 20686]]
-      },
-      all: {
-        label: 'All tagged articles',
-        title: '9.7M readership, but three publishers hold 83% of it',
-        intro: 'All 642 articles carrying the Black Friday / Cyber Monday tag drew 9.67M readership. Fox News, BuzzFeed and the New York Post account for 83% of it, and the most-read pieces are political and outage stories rather than shopping guides. The median article reached 1,165 readers.',
-        kpis: [['9.67M', 'readership across 642 articles from 56 publishers; the median article reached 1,165', RED], ['83%', 'sat with Fox News (52%), BuzzFeed (21%) and the New York Post (10%)', NEP], ['54%', 'of readership went to negative-sentiment articles, led by Fox News and New York Post stories', '#FF965A']],
-        weeks: [['26 Oct', 39669, 6], ['2 Nov', 494093, 118], ['9 Nov', 385385, 115], ['16 Nov', 1203173, 51], ['23 Nov', 3973744, 233], ['30 Nov*', 3576299, 119]],
-        pubs: [['Fox News', 5032544, 94], ['BuzzFeed', 2039267, 34], ['New York Post', 980409, 30], ['ZDNet', 151740, 36], ['The Mirror', 131830, 38], ['Los Angeles Times', 131688, 11], ['Huffington Post', 107005, 15], ['BBC', 106753, 4]],
-        arts: [
-          [707808, 'Why Chase, Microsoft and United are facing crippling outages, and why it is all likely to get worse', 'New York Post · 16 Nov', 'https://nypost.com/2026/11/16/business/why-chase-microsoft-and-united-are-facing-crippling-outages-and-why-itll-get-worse/'],
-          [618206, "Americans warned to leave volatile nation 'immediately' amid terror threats", 'Fox News · 30 Nov', 'https://www.foxnews.com/travel/americans-warned-leave-volatile-nation-immediately-amid-terror-threats'],
-          [407811, "Mamdani's top 4 socialist promises met with reality checks as his first year in office nears its end", 'Fox News · 27 Nov', 'https://www.foxnews.com/politics/mamdanis-top-4-socialist-promises-met-reality-checks-his-first-year-office-nears-its-end'],
-          [387037, "Trump's immigration crackdown puts US on brink of historic population reversal: Study", 'Fox News · 1 Dec', 'https://www.foxnews.com/politics/trumps-immigration-crackdown-puts-us-brink-historic-population-reversal-study'],
-          [381544, "US pilot tells Trump which fighter jet is 'world's greatest' during Thanksgiving phone call", 'Fox News · 27 Nov', 'https://www.foxnews.com/politics/us-pilot-tells-trump-which-fighter-jet-worlds-greatest-thanksgiving-phone-call'],
-          [367835, "Iran unveils new 'troop killer' drones, including US weapon look-alike, expert warns", 'Fox News · 30 Nov', 'https://www.foxnews.com/world/iran-unveils-new-troop-killer-drones-including-one-resembling-us-weapon-expert-warns']
-        ],
-        total: 9672363, sent: [3664881, 756585, 5239887],
-        types: [['News', 6978858], ['Lifestyle', 2167240], ['Tech & Science', 314808], ['Business & Financial', 135717], ['Entertainment', 44609], ['Travel & Tourism', 31131]]
       }
     };
     const rd = RD[s.rd];
@@ -180,7 +176,6 @@ class Component extends DCLogic {
     const rdPubs = rd.pubs.map((m) => ({ name: m[0], w: p1(m[1] / rdPubMax * 100) + '%', txt: kfmt(m[1]) + ' · ' + m[2] }));
     const rdArts = rd.arts.map((a) => ({ reach: kfmt(a[0]), title: a[1], meta: a[2], url: a[3] }));
     const rdTypes = rd.types.map((m) => ({ name: m[0], w: p1(m[1] / rd.types[0][1] * 100) + '%', txt: pct0(m[1] / rd.total * 100) }));
-    const rdBtns = ['shop', 'all'].map((k) => btn(RD[k].label, s.rd === k, () => this.setState({ rd: k })));
     const rdKpis = rd.kpis.map((k) => ({ val: k[0], label: k[1], c: k[2] }));
 
     // ---- year over year (2025 same-period pulls)
@@ -193,14 +188,32 @@ class Component extends DCLogic {
     const yoyMedia = [['Broadcast', 1002217, 891676], ['News', 420811, 367748], ['Social', 34136, 94458], ['Podcast', 36017, 31032], ['Print', 26476, 26813], ['"% off" stories', 203484, 199685], ['Scam warnings', 19253, 19855], ['AI shopping', 8047, 14365]].map((r) => row(r[0], r[1], r[2]));
     const yoyKpis = [
       { val: chg(1519657, 1411727), label: 'total stories, 19 Oct to 3 Dec (1.41M vs 1.52M in 2025)', c: RED },
-      { val: chg(681946, 649648), label: 'Black Friday week peak (649,648 vs 681,946 stories)', c: NEP },
+      { val: chg(681946, 655701), label: 'Black Friday week peak (655,701 vs 681,946 stories)', c: NEP },
       { val: '2.8×', label: 'social posts on BFCM (94,458 vs 34,136 in 2025)', c: DIG },
       { val: chg(8047, 14365), label: 'AI-shopping stories, non-broadcast (14,365 vs 8,047)', c: '#82DCBE' }
     ];
 
+    // ---- key takeaways and actions (figures come from the sections above)
+    const takeaways = [
+      { n: '01', title: 'The build starts in October, so start earlier', saw: 'Weekly volume went from 40,876 stories (w/c 19 Oct) to 69,511 (w/c 26 Oct) and 181,337 (w/c 2 Nov) before peaking at 655,701 in Black Friday week. Early-access deals already appear in 25,317 non-broadcast stories.', act: 'Plan the launch calendar backwards from late October: teasers and early-access offers by the week of 19 Oct, full deal announcements by the week of 2 Nov, so you are in the conversation before the peak, not just inside it.' },
+      { n: '02', title: 'Lead with the discount, then differentiate', saw: '"% off" language appears in 199,685 non-broadcast stories, 6.8× the next hook (doorbusters, 29,465). Bundles and BOGO (25,570), early access (25,317) and price match or record lows (22,907) are far less crowded.', act: 'Make the headline percentage and price point unmissable for deal sites and press, and add one less-crowded hook (a bundle, trade-in or price match) so your offer stands out in roundups.' },
+      { n: '03', title: 'Last year\'s visibility is not guaranteed', saw: 'Total coverage fell 7.1% against 2025, but Apple (−31.9%), Walmart (−30.6%) and Target (−34.9%) each lost around a third while Amazon held at −6.9%. Amazon still has 2.1× the stories of second-placed Samsung.', act: 'Benchmark share of voice against 2025 before planning and set a target for 2027. Challengers should pitch product-led angles (exclusive bundles, record-low prices) to deal sites and device makers instead of competing on Amazon\'s volume.' },
+      { n: '04', title: 'Protect the brand while volume peaks', saw: 'Coverage is mostly warm, but Temu (14.2% negative) and Shein (10.9%) run hot, and Amazon has the most negative stories outright (3,705). Black Friday week events included strike calls at Amazon sites in Germany (57 stories), a New York ban on AI chatbot toys and retail-theft warnings.', act: 'Prepare issues lines before the season for labour, product safety, supply and security, and check sentiment daily through Black Friday week so a problem is caught while it is still small.' },
+      { n: '05', title: 'Trust, AI and social are the fast-growing themes', saw: 'Scam and fraud warnings reached 19,855 stories (+3.1%). AI-shopping stories rose 78.5% to 14,365, and social posts on BFCM were 2.8× 2025 (94,458 vs 34,136).', act: 'Publish clear "how to spot a real deal" guidance, make product and price data easy for AI shopping tools to read, and plan creator and social content, the channel growing fastest.' },
+      { n: '06', title: 'A few roundup publishers carry the readership', saw: 'Shopping-led articles drew 2.97M readership; BuzzFeed took 69%, and its top four guides reached 238K to 323K readers each against a median of 993 for shopping-led articles. 59% of that readership landed in Black Friday week (w/c 23 Nov).', act: 'Brief roundup and deal-guide publishers (BuzzFeed, Lifehacker, ZDNet, HuffPost) in early November so your products are ready for the guides that run in Black Friday week, and track which of your products make the lists.' }
+    ];
+    const plan = [
+      { when: 'Mid to late October', what: 'Teasers and early-access offers. Weekly volume is still only 41K to 70K stories, so there is room to be heard.', c: NEP },
+      { when: 'Early November', what: 'Volume jumps to 181K, then 266K a week (w/c 2 and 9 Nov). Announce full deals and brief roundup publishers.', c: DIG },
+      { when: 'Black Friday week', what: '656K stories, with 137,551 on Black Friday itself. Monitor daily and keep your issues response ready.', c: RED },
+      { when: 'Cyber Monday and after', what: 'Still 65,844 stories a day in the week of 30 Nov, above the 58,394 a day of the week of 16 Nov. Keep offers and support live into December.', c: '#82DCBE' }
+    ];
+
     return {
+      takeaways, plan,
+      chartGap, chartMin, chartNote,
       yoyKpis, yoyWeeks, yoyBrands, yoyMedia,
-      rdBtns, rdTitle: rd.title, rdIntro: rd.intro, rdKpis, rdWeeks, rdPubs, rdArts, rdTypes,
+      rdTitle: rd.title, rdIntro: rd.intro, rdKpis, rdWeeks, rdPubs, rdArts, rdTypes,
       rdPosW: p1(rd.sent[0] / rd.total * 100) + '%', rdNeuW: p1(rd.sent[1] / rd.total * 100) + '%', rdNegW: p1(rd.sent[2] / rd.total * 100) + '%',
       rdPosTxt: kfmt(rd.sent[0]) + ' · ' + p1(rd.sent[0] / rd.total * 100) + '%',
       rdNeuTxt: kfmt(rd.sent[1]) + ' · ' + p1(rd.sent[1] / rd.total * 100) + '%',

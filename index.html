@@ -23,12 +23,12 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
 <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:22px;color:#FDFCFA">Signal AI</span>
-<span style="font-size:14px;color:#C9C7C0">Data pulled 3 Dec 2026 · Black Friday 27 Nov · Cyber Monday 30 Nov</span>
+<span style="font-size:14px;color:#C9C7C0">Data through 3 Dec 2026 · Black Friday 27 Nov · Cyber Monday 30 Nov</span>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px;max-width:860px">
 <span style="font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#FFA0A0">Holiday shopping · Black Friday · Cyber Monday</span>
-<h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:56px;line-height:1.1;color:#FDFCFA">Coverage peaked at 650,000 stories in Black Friday week and is still running</h1>
-<p style="margin:0;font-size:18px;color:#E6E4DD">What Signal AI sees in coverage of holiday shopping and Black Friday / Cyber Monday: volume, the brands in the frame, how they are covered, and which deals and promotions are leading the conversation.</p>
+<h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:56px;line-height:1.1;color:#FDFCFA">One day, 137,551 stories: how Black Friday took over the media</h1>
+<p style="margin:0;font-size:18px;color:#E6E4DD">How the season played out in the media, according to Signal AI: how coverage built to a 655,701-story peak week, which brands led the conversation, how they were covered, and which deals and promotions cut through.</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:24px;padding-bottom:48px">
 <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;border-top:2px solid #FF585D;padding-top:16px">
@@ -36,8 +36,8 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 <span style="font-size:14px;color:#E6E4DD">stories on Black Friday, Cyber Monday, holiday shopping or Cyber Week, 19 Oct to 3 Dec</span>
 </div>
 <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;border-top:2px solid #AF46B4;padding-top:16px">
-<span style="font-family:Poppins,sans-serif;font-weight:600;font-size:48px;line-height:1.1;color:#FDFCFA">45×</span>
-<span style="font-size:14px;color:#E6E4DD">weekly volume, w/c 31 Aug (14,525) to the w/c 23 Nov peak (649,648)</span>
+<span style="font-family:Poppins,sans-serif;font-weight:600;font-size:48px;line-height:1.1;color:#FDFCFA">44×</span>
+<span style="font-size:14px;color:#E6E4DD">weekly volume, w/c 31 Aug (14,910) to the w/c 23 Nov peak (655,701)</span>
 </div>
 <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;border-top:2px solid #6446FF;padding-top:16px">
 <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:48px;line-height:1.1;color:#FDFCFA">158,398</span>
@@ -57,8 +57,8 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
 <div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
-<h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:32px;line-height:1.2">Coverage climbed 45× from early September to the Black Friday week peak</h2>
-<p style="margin:0">Volume built through October and November and peaked at 649,648 stories in the week of 23 November (92,807 a day). The week of 30 November has run for only four days, but it is still averaging 60,952 stories a day, above the 57,841 a day of the week of 16 November.</p>
+<h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:32px;line-height:1.2">Coverage climbed 44× from early September to the Black Friday week peak</h2>
+<p style="margin:0">Volume built through October and November and peaked at 655,701 stories in the week of 23 November (93,672 a day), with Black Friday itself the biggest day at 137,551. The week of 30 November has run for only four days, but it is still averaging 65,844 stories a day, above the 58,394 a day of the week of 16 November.</p>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <sc-for list="{{metricBtns}}" as="b" hint-placeholder-count="2">
@@ -67,7 +67,7 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 </div>
 </div>
 <div style="background:#F5F4EE;border-radius:16px;padding:24px;overflow-x:auto">
-<div style="display:flex;align-items:flex-end;gap:10px;height:290px;min-width:620px">
+<div style="display:flex;align-items:flex-end;gap:{{chartGap}}px;height:290px;min-width:{{chartMin}}px">
 <sc-for list="{{weeks}}" as="w" hint-placeholder-count="12">
 <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px">
 <span style="font-size:12px;font-weight:600">{{w.label}}</span>
@@ -76,7 +76,7 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 </div>
 </sc-for>
 </div>
-<p style="margin:16px 0 0 0;font-size:12px;color:#5B5B5B">Weekly stories (week commencing, UTC) matching Black Friday, Cyber Monday, holiday shopping, holiday season or Cyber Week, all media types. *w/c 30 Nov covers 30 Nov to 3 Dec only, so the daily-average view is the fair comparison. Red bars are November onwards.</p>
+<p style="margin:16px 0 0 0;font-size:12px;color:#5B5B5B">{{chartNote}}</p>
 </div>
 </div>
 </section>
@@ -322,11 +322,6 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 <h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:32px;line-height:1.2">{{rdTitle}}</h2>
 <p style="margin:0">{{rdIntro}}</p>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<sc-for list="{{rdBtns}}" as="b" hint-placeholder-count="2">
-<button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid {{b.bd}};background:{{b.bg}};color:{{b.fg}};font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer">{{b.label}}</button>
-</sc-for>
-</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:24px">
 <sc-for list="{{rdKpis}}" as="k" hint-placeholder-count="3">
@@ -419,6 +414,43 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 </div>
 </section>
 
+<!-- TAKEAWAYS -->
+<section style="padding:32px 20px 64px 20px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
+<h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:32px;line-height:1.2">Key takeaways and actions for the 2027 season</h2>
+<p style="margin:0">What this season's coverage means for brands, and what to do about it next year. Each takeaway comes from the data above and is a directional reading, not a forecast.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<sc-for list="{{takeaways}}" as="t" hint-placeholder-count="6">
+<div style="flex:1 1 360px;min-width:0;background:#F5F4EE;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;color:#6446FF">{{t.n}}</span>
+<h3 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;line-height:1.3">{{t.title}}</h3>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5B5B5B">What the data shows</span>
+<p style="margin:0;font-size:14px">{{t.saw}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FDFCFA;border-radius:12px;padding:14px 16px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6446FF">What to do in 2027</span>
+<p style="margin:0;font-size:14px">{{t.act}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:20px">A planning calendar from this year's curve</h3>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<sc-for list="{{plan}}" as="p" hint-placeholder-count="4">
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px;border-top:2px solid {{p.c}};padding-top:12px">
+<span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px">{{p.when}}</span>
+<span style="font-size:14px;color:#5B5B5B">{{p.what}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
 <!-- FOOTER -->
 <footer style="background:#F5F4EE;padding:40px 20px">
 <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
@@ -426,7 +458,7 @@ a{color:#6446FF}a:hover{color:#2F2F2F}
 <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:18px;color:#2F2F2F">Signal AI</span>
 <span style="font-size:12px;color:#5B5B5B">SIGNAL® Private and confidential ®</span>
 </div>
-<p style="margin:0;font-size:12px;color:#5B5B5B;max-width:900px">Method: Signal figures come from Signal AI's media intelligence index, pulled on 3 Dec 2026 (UTC days). Headline and media-type counts use the query Black Friday OR Cyber Monday OR holiday shopping OR Cyber Week, 19 Oct to 3 Dec; the weekly chart also includes "holiday season". Brand counts are stories naming the entity alongside those terms, 1 Nov to 3 Dec. Deal-type, category and theme counts are keyword matches on non-broadcast content and overlap. Sentiment is Signal's entity sentiment with the balanced roll-up. Readership figures come from an uploaded article-level readership export (642 articles published 1 Nov to 2 Dec 2026, so w/c 30 Nov covers 30 Nov to 2 Dec); "shopping-led" means articles classed under the Merchandising topic. Because keyword and entity matching is broad, treat counts as directional.</p>
+<p style="margin:0;font-size:12px;color:#5B5B5B;max-width:900px">Method: Signal figures come from Signal AI's media intelligence index, pulled on 3 Dec 2026 (UTC days); the weekly and daily volume series were refreshed on 4 Dec 2026. Headline and media-type counts use the query Black Friday OR Cyber Monday OR holiday shopping OR Cyber Week, 19 Oct to 3 Dec; the weekly chart also includes "holiday season". Brand counts are stories naming the entity alongside those terms, 1 Nov to 3 Dec. Deal-type, category and theme counts are keyword matches on non-broadcast content and overlap. Sentiment is Signal's entity sentiment with the balanced roll-up. Readership figures come from an uploaded article-level readership export (642 articles published 1 Nov to 2 Dec 2026, so w/c 30 Nov covers 30 Nov to 2 Dec); "shopping-led" means articles classed under the Merchandising topic. Because keyword and entity matching is broad, treat counts as directional.</p>
 </div>
 </footer>
 
